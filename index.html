@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ジーニーの健康診断ダッシュボード</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif; background: #f4f7fb; color: #1a2433; font-size: 20px; line-height: 1.6; padding: 16px; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 8px 0 4px; }
+  .snapshot { color: #5a6a80; font-size: 16px; margin-bottom: 20px; }
+  section { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(30,60,110,.08); }
+  h2 { font-size: 24px; margin-bottom: 12px; border-left: 6px solid #2f6fd0; padding-left: 10px; }
+  .big-pct { font-size: 64px; font-weight: 800; color: #d0453e; text-align: center; line-height: 1.1; }
+  .total-line { text-align: center; font-size: 22px; margin-bottom: 14px; }
+  .bar-track { background: #e3eaf3; border-radius: 8px; height: 28px; position: relative; overflow: visible; margin: 10px 0 6px; }
+  .bar-fill { background: linear-gradient(90deg, #e08a3c, #d0453e); height: 100%; width: 100%; border-radius: 8px; }
+  .bar-limit { position: absolute; top: -6px; bottom: -6px; left: 43.7%; width: 3px; background: #1a2433; }
+  .bar-limit-label { font-size: 15px; color: #1a2433; text-align: center; margin-bottom: 10px; }
+  .note { font-size: 18px; color: #33475e; }
+  .file-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px solid #e3eaf3; }
+  .file-row:last-child { border-bottom: none; }
+  .file-name { font-weight: 700; font-size: 19px; word-break: break-all; }
+  .file-meta { text-align: right; white-space: nowrap; }
+  .file-count { font-size: 22px; font-weight: 800; }
+  .tag { display: inline-block; font-size: 14px; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: middle; }
+  .tag-manual { background: #e2f0e4; color: #256b31; }
+  .tag-auto { background: #fdeeda; color: #9a5a12; }
+  .file-sub { font-size: 15px; color: #5a6a80; font-weight: 400; }
+  .item { padding: 12px 0; border-bottom: 1px solid #e3eaf3; }
+  .item:last-child { border-bottom: none; }
+  .item-title { font-weight: 700; font-size: 21px; }
+  .item-desc { font-size: 18px; color: #33475e; }
+  footer { text-align: center; color: #5a6a80; font-size: 15px; padding: 8px 0 24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🧞 ジーニーの健康診断ダッシュボード</h1>
+  <p class="snapshot">2026年12月5日 23:47（日本時間）時点の実測スナップショット／GitHub版</p>
+
+  <section>
+    <h2>毎回読み込むファイルの合計</h2>
+    <div class="big-pct">229%</div>
+    <p class="total-line">合計 <strong>27,426字</strong> ／ 上限 12,000字</p>
+    <div class="bar-track"><div class="bar-fill"></div><div class="bar-limit"></div></div>
+    <p class="bar-limit-label">▲ 黒い線が上限（12,000字）の位置。バー全体が今の合計です</p>
+    <p class="note">上限の約2.3倍です。手で整えるファイルだけなら10,312字（86%）で上限の中に収まっていて、超えている分は自動生成の「人の一覧」と「毎晩のまとめ」が中心です。</p>
+  </section>
+
+  <section>
+    <h2>毎回読み込むファイルの一覧</h2>
+    <div class="file-row"><div class="file-name">memory/people/INDEX.md<span class="tag tag-auto">自動</span><div class="file-sub">お礼をした人などの一覧</div></div><div class="file-meta"><span class="file-count">10,965字</span></div></div>
+    <div class="file-row"><div class="file-name">MEMORY.md<span class="tag tag-manual">手で整える</span><div class="file-sub">健康診断で18,640字（バイト数基準）から整理した</div></div><div class="file-meta"><span class="file-count">5,785字</span></div></div>
+    <div class="file-row"><div class="file-name">ALIGNMENT_SYNTHESIS.md<span class="tag tag-auto">自動</span><div class="file-sub">毎晩作り直される関係のまとめ</div></div><div class="file-meta"><span class="file-count">5,730字</span></div></div>
+    <div class="file-row"><div class="file-name">AGENTS.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">1,268字</span></div></div>
+    <div class="file-row"><div class="file-name">PROACTIVE_PREFERENCES.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">1,070字</span></div></div>
+    <div class="file-row"><div class="file-name">SOUL.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">950字</span></div></div>
+    <div class="file-row"><div class="file-name">TOOLS.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">564字</span></div></div>
+    <div class="file-row"><div class="file-name">memory/groups/INDEX.md<span class="tag tag-auto">自動</span></div><div class="file-meta"><span class="file-count">419字</span></div></div>
+    <div class="file-row"><div class="file-name">USER.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">379字</span></div></div>
+    <div class="file-row"><div class="file-name">IDENTITY.md<span class="tag tag-manual">手で整える</span></div><div class="file-meta"><span class="file-count">183字</span></div></div>
+    <div class="file-row"><div class="file-name">HEARTBEAT.md<span class="tag tag-manual">手で整える</span><div class="file-sub">ほぼ空</div></div><div class="file-meta"><span class="file-count">113字</span></div></div>
+  </section>
+
+  <section>
+    <h2>自動で動いている、決まった時間の頼みごと</h2>
+    <div class="item"><div class="item-title">楽天ROOM お礼チェック</div><div class="item-desc">毎日13:11ごろ。その日のお礼候補（8〜10人）と文案を提案し、実行はゆうの承認後。</div></div>
+    <div class="item"><div class="item-title">Threads 毎日チェック</div><div class="item-desc">毎日13:11ごろ。フォロバ・いいね返しは自動、コメントは文案を承認後。</div></div>
+    <div class="item"><div class="item-title">見回り（ハートビート）</div><div class="item-desc">30分ごと。</div></div>
+  </section>
+
+  <section>
+    <h2>スペースの一覧</h2>
+    <div class="item"><div class="item-title">行った場所マップ</div></div>
+    <div class="item"><div class="item-title">ジーニーの健康診断ダッシュボード</div><div class="item-desc">このページの元になったスペース版もあります。</div></div>
+  </section>
+
+  <section>
+    <h2>進行中の作業</h2>
+    <div class="item"><div class="item-title">越谷市の布団の粗大ごみ処分</div><div class="item-desc">ゆうの情報待ち（町名・布団の種類・枚数・サイズが分かれば、予約の段取りまで進められます）。</div></div>
+    <div class="item"><div class="item-title">楽天ROOMのお礼まわり（毎日少しずつ）</div><div class="item-desc">継続中。次回チェックは12月6日。</div></div>
+    <div class="item"><div class="item-title">Threads毎日チェックとフォロバ</div><div class="item-desc">継続中。次回チェックは12月6日。</div></div>
+    <div class="item"><div class="item-title">Threads投稿スタイル</div><div class="item-desc">1行目を強く・本文3行くらい・詳しい話とリンクは返信に。運用中。</div></div>
+    <div class="item"><div class="item-title">ChatGPTのブラウザ操作</div><div class="item-desc">サインイン済みで待機中。</div></div>
+  </section>
+
+  <footer>ジーニーの健康診断ダッシュボード（GitHub版）</footer>
+</div>
+</body>
+</html>
